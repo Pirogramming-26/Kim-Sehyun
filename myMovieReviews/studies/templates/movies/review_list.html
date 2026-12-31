@@ -1,0 +1,35 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<form method="get" class="controls">
+    <select name="genre">
+        <option value="">전체 장르</option>
+        {% for value, label in genres %}
+            <option value="{{ value }}" {% if selected_genre == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="sort">
+        <option value="">기본 정렬</option>
+        <option value="title" {% if selected_sort == 'title' %}selected{% endif %}>제목순</option>
+        <option value="rating" {% if selected_sort == 'rating' %}selected{% endif %}>별점 높은순</option>
+        <option value="running_time" {% if selected_sort == 'running_time' %}selected{% endif %}>러닝타임 짧은순</option>
+    </select>
+
+    <button type="submit">적용</button>
+</form>
+
+{% for review in reviews %}
+    <div class="card">
+        <h2>
+            <a href="{% url 'studies:review_detail' review.pk %}">{{ review.title }}</a>
+        </h2>
+        <p class="meta">개봉년도: {{ review.release_year }} | 장르: {{ review.genre }} | 별점: {{ review.rating }} | 러닝타임: {{ review.running_time }}분</p>
+        <p class="meta">감독: <a href="{% url 'studies:director_detail' review.director.pk %}">{{ review.director.name }}</a></p>
+    </div>
+{% empty %}
+    <p>조건에 맞는 리뷰가 없습니다.</p>
+{% endfor %}
+{% endblock %}

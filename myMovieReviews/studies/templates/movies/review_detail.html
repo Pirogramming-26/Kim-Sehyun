@@ -1,0 +1,20 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ review.title }}</h1>
+    <p class="meta"><strong>개봉년도:</strong> {{ review.release_year }}</p>
+    <p class="meta">
+        <strong>감독:</strong>
+        <a href="{% url 'studies:director_detail' review.director.pk %}">{{ review.director.name }}</a>
+    </p>
+    <p class="meta"><strong>주연:</strong> {{ review.actors }}</p>
+    <p class="meta"><strong>장르:</strong> {{ review.genre }}</p>
+    <p class="meta"><strong>별점:</strong> {{ review.rating }}</p>
+    <p class="meta"><strong>러닝타임:</strong> {{ hours }}시간 {{ minutes }}분</p>
+    <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;">
+    <p>{{ review.content|linebreaksbr }}</p>
+</div>
+
+<p><a href="{% url 'studies:review_list' %}">← 목록으로 돌아가기</a></p>
+{% endblock %}

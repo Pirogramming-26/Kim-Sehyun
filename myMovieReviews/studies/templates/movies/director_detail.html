@@ -1,0 +1,18 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<h1>{{ director.name }} 감독의 영화</h1>
+
+{% for review in reviews %}
+    <div class="card">
+        <h3>
+            <a href="{% url 'studies:review_detail' review.pk %}">{{ review.title }}</a>
+        </h3>
+        <p class="meta">개봉년도: {{ review.release_year }} | 장르: {{ review.genre }} | 별점: {{ review.rating }}</p>
+    </div>
+{% empty %}
+    <p>등록된 영화 리뷰가 없습니다.</p>
+{% endfor %}
+
+<p><a href="{% url 'studies:review_list' %}">← 목록으로 돌아가기</a></p>
+{% endblock %}
