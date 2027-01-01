@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+  <div class="form-card">
+    <div class="form-header">
+      <h1>Login</h1>
+      <p class="form-subtitle">로그인 페이지 입니다. 아이디어를 등록하려면 로그인해 주세요!</p>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button type="submit" class="btn">LOGIN</button>
+      </div>
+    </form>
+
+    <div class="form-footer">
+      아직 회원이 아니신가요? <a href="{% url 'accounts:signup' %}">회원가입</a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}개발툴 등록{% endblock %}
+
+{% block content %}
+  <div class="form-card">
+    <div class="form-header">
+      <h1>DevTool Register</h1>
+      <p class="form-subtitle">사용할 개발툴 정보를 등록해 보세요.</p>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">저장</button>
+        <a href="{% url 'devtools:list' %}" class="btn">목록</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
