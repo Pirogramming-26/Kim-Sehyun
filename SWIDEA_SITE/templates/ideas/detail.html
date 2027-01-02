@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ idea.title }}{% endblock %}
+
+{% block content %}
+  <div class="panel">
+    <div class="detail-header">
+      <h1>{{ idea.title }}</h1>
+      <button
+        type="button"
+        id="detail-star-btn"
+        class="detail-star-btn"
+        data-url="{% url 'ideas:toggle_star' idea.pk %}"
+        data-auth="{{ user.is_authenticated|yesno:'true,false' }}"
+        data-login-url="{% url 'accounts:login' %}"
+        data-csrf="{{ csrf_token }}"
+      >
+        {% if is_starred %}★{% else %}☆{% endif %}
+      </button>
+    </div>
+
+    {% if idea.image %}
+      <img src="{{ idea.image.url }}" alt="{{ idea.title }}" class="detail-image">
+    {% endif %}
+
+    <p class="detail-meta">관심도: <strong>{{ idea.interest }}</strong></p>
+    <p class="detail-meta">예상 개발툴: <a href="{% url 'devtools:detail' idea.devtool.pk %}">{{ idea.devtool.name }}</a></p>
+
+    <div class="detail-content">{{ idea.content }}</div>
+
+    <div class="btn-group">
+      <form method="post" action="{% url 'ideas:delete' idea.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">삭제</button>
+      </form>
+      <a href="{% url 'ideas:update' idea.pk %}" class="btn btn-primary">수정</a>
+      <a href="{% url 'ideas:list' %}" class="btn">목록</a>
+    </div>
+  </div>
+{% endblock %}
+
+{% block script %}
+<script>
+  const starBtn = document.getElementById('detail-star-btn');
+  const isAuthenticated = starBtn.dataset.auth === 'true';
+  const loginUrl = starBtn.dataset.loginUrl;
+  const csrfToken = starBtn.dataset.csrf;
+
+  starBtn.addEventListener('click', async () => {
+    if (!isAuthenticated) {
+      window.location.href = loginUrl;
+      return;
+    }
+    const res = await fetch(starBtn.dataset.url, {
+      method: 'POST',
+      headers: { 'X-CSRFToken': csrfToken },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      starBtn.textContent = data.is_starred ? '★' : '☆';
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_update %}아이디어 수정{% else %}아이디어 등록{% endif %}{% endblock %}
+
+{% block content %}
+  <div class="form-card">
+    <div class="form-header">
+      <h1>{% if is_update %}Idea Update{% else %}Idea Register{% endif %}</h1>
+      <p class="form-subtitle">
+        {% if is_update %}등록한 아이디어를 수정해 보세요.{% else %}나만의 SW 아이디어를 등록해 보세요.{% endif %}
+      </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">저장</button>
+        <a href="{% url 'ideas:list' %}" class="btn">목록</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
